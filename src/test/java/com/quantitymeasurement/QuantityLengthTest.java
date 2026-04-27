@@ -136,4 +136,48 @@ public class QuantityLengthTest {
         assertThrows(IllegalArgumentException.class, () -> QuantityLength.convert(1.0, null, LengthUnit.INCHES));
         assertThrows(IllegalArgumentException.class, () -> QuantityLength.convert(1.0, LengthUnit.FEET, null));
     }
+
+    @Test
+    public void given2InchesAnd2Inches_whenAdded_shouldReturn4Inches() {
+        QuantityLength inches1 = new QuantityLength(2.0, LengthUnit.INCHES);
+        QuantityLength inches2 = new QuantityLength(2.0, LengthUnit.INCHES);
+        QuantityLength result = inches1.add(inches2);
+        assertEquals(new QuantityLength(4.0, LengthUnit.INCHES), result);
+    }
+
+    @Test
+    public void given1FootAnd2Inches_whenAdded_shouldReturn14InchesInFeet() {
+        QuantityLength foot = new QuantityLength(1.0, LengthUnit.FEET);
+        QuantityLength inches = new QuantityLength(2.0, LengthUnit.INCHES);
+        // Result unit is based on first operand (FEET)
+        QuantityLength result = foot.add(inches);
+        // 14 inches = 1.1666... feet
+        // But since we compare using base unit in equals, it should equal 14 inches
+        assertEquals(new QuantityLength(14.0, LengthUnit.INCHES), result);
+        assertEquals(LengthUnit.FEET, result.getUnit());
+    }
+
+    @Test
+    public void given1FootAnd1Foot_whenAdded_shouldReturn2Feet() {
+        QuantityLength foot1 = new QuantityLength(1.0, LengthUnit.FEET);
+        QuantityLength foot2 = new QuantityLength(1.0, LengthUnit.FEET);
+        QuantityLength result = foot1.add(foot2);
+        assertEquals(new QuantityLength(2.0, LengthUnit.FEET), result);
+        assertEquals(LengthUnit.FEET, result.getUnit());
+    }
+
+    @Test
+    public void given2InchesAnd2_5Centimeters_whenAdded_shouldReturnApproximately3Inches() {
+        QuantityLength inches = new QuantityLength(2.0, LengthUnit.INCHES);
+        QuantityLength cm = new QuantityLength(2.54, LengthUnit.CENTIMETERS);
+        QuantityLength result = inches.add(cm);
+        assertEquals(new QuantityLength(3.0, LengthUnit.INCHES), result);
+        assertEquals(LengthUnit.INCHES, result.getUnit());
+    }
+
+    @Test
+    public void givenNull_whenAdded_shouldThrowException() {
+        QuantityLength foot = new QuantityLength(1.0, LengthUnit.FEET);
+        assertThrows(IllegalArgumentException.class, () -> foot.add(null));
+    }
 }

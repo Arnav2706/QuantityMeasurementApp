@@ -54,6 +54,18 @@ public class QuantityLength {
         return baseValue / targetUnit.getConversionFactor();
     }
 
+    public QuantityLength add(QuantityLength other) {
+        if (other == null) {
+            throw new IllegalArgumentException("Other quantity cannot be null");
+        }
+        double thisBase = this.value * this.unit.getConversionFactor();
+        double otherBase = other.value * other.unit.getConversionFactor();
+        double totalBase = thisBase + otherBase;
+        
+        double finalValue = totalBase / this.unit.getConversionFactor();
+        return new QuantityLength(finalValue, this.unit);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
