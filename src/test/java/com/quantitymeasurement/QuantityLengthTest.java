@@ -111,4 +111,29 @@ public class QuantityLengthTest {
         QuantityLength cm = new QuantityLength(5.08, LengthUnit.CENTIMETERS);
         assertEquals(inches, cm);
     }
+
+    @Test
+    public void given1Foot_whenConvertedToInches_shouldReturn12() {
+        double result = QuantityLength.convert(1.0, LengthUnit.FEET, LengthUnit.INCHES);
+        assertEquals(12.0, result, 0.001);
+    }
+
+    @Test
+    public void given1Yard_whenConvertedToFeet_shouldReturn3() {
+        double result = QuantityLength.convert(1.0, LengthUnit.YARDS, LengthUnit.FEET);
+        assertEquals(3.0, result, 0.001);
+    }
+
+    @Test
+    public void given2Inches_whenConvertedToCentimeters_shouldReturn5_08() {
+        double result = QuantityLength.convert(2.0, LengthUnit.INCHES, LengthUnit.CENTIMETERS);
+        assertEquals(5.08, result, 0.001);
+    }
+
+    @Test
+    public void givenInvalidInputs_whenConverted_shouldThrowException() {
+        assertThrows(IllegalArgumentException.class, () -> QuantityLength.convert(Double.NaN, LengthUnit.FEET, LengthUnit.INCHES));
+        assertThrows(IllegalArgumentException.class, () -> QuantityLength.convert(1.0, null, LengthUnit.INCHES));
+        assertThrows(IllegalArgumentException.class, () -> QuantityLength.convert(1.0, LengthUnit.FEET, null));
+    }
 }

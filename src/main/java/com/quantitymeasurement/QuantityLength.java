@@ -43,6 +43,17 @@ public class QuantityLength {
         return unit;
     }
 
+    public static double convert(double value, LengthUnit sourceUnit, LengthUnit targetUnit) {
+        if (!Double.isFinite(value)) {
+            throw new IllegalArgumentException("Value must be a numeric, finite number");
+        }
+        if (sourceUnit == null || targetUnit == null) {
+            throw new IllegalArgumentException("Units cannot be null");
+        }
+        double baseValue = value * sourceUnit.getConversionFactor();
+        return baseValue / targetUnit.getConversionFactor();
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
