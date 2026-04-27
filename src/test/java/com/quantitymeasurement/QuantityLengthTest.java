@@ -180,4 +180,31 @@ public class QuantityLengthTest {
         QuantityLength foot = new QuantityLength(1.0, LengthUnit.FEET);
         assertThrows(IllegalArgumentException.class, () -> foot.add(null));
     }
+
+    @Test
+    public void given1FootAnd2Inches_whenAddedWithTargetUnitYards_shouldReturnFractionalYard() {
+        QuantityLength foot = new QuantityLength(1.0, LengthUnit.FEET); // 12 inches
+        QuantityLength inches = new QuantityLength(2.0, LengthUnit.INCHES); // 2 inches
+        // Total = 14 inches
+        // 14 / 36 yards = 0.3888...
+        QuantityLength result = foot.add(inches, LengthUnit.YARDS);
+        assertEquals(new QuantityLength(14.0/36.0, LengthUnit.YARDS), result);
+        assertEquals(LengthUnit.YARDS, result.getUnit());
+    }
+
+    @Test
+    public void given1YardAnd3Feet_whenAddedWithTargetUnitInches_shouldReturn72Inches() {
+        QuantityLength yard = new QuantityLength(1.0, LengthUnit.YARDS); // 36 inches
+        QuantityLength feet = new QuantityLength(3.0, LengthUnit.FEET); // 36 inches
+        QuantityLength result = yard.add(feet, LengthUnit.INCHES);
+        assertEquals(new QuantityLength(72.0, LengthUnit.INCHES), result);
+        assertEquals(LengthUnit.INCHES, result.getUnit());
+    }
+
+    @Test
+    public void givenInvalidTargetUnit_whenAdded_shouldThrowException() {
+        QuantityLength foot = new QuantityLength(1.0, LengthUnit.FEET);
+        QuantityLength inch = new QuantityLength(1.0, LengthUnit.INCHES);
+        assertThrows(IllegalArgumentException.class, () -> foot.add(inch, null));
+    }
 }
