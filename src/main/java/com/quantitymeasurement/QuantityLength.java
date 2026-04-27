@@ -6,7 +6,9 @@ public class QuantityLength {
     
     public enum LengthUnit {
         FEET(12.0),
-        INCHES(1.0);
+        INCHES(1.0),
+        YARDS(36.0),
+        CENTIMETERS(0.393701);
 
         private final double conversionFactor;
 
@@ -50,7 +52,7 @@ public class QuantityLength {
         double thisBaseValue = this.value * this.unit.getConversionFactor();
         double thatBaseValue = that.value * that.unit.getConversionFactor();
         
-        return Double.compare(thisBaseValue, thatBaseValue) == 0;
+        return Math.abs(thisBaseValue - thatBaseValue) <= 0.001;
     }
 
     @Override

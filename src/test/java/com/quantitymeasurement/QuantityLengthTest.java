@@ -62,4 +62,53 @@ public class QuantityLengthTest {
     public void givenNullUnit_whenConstructed_shouldHandleGracefully() {
         assertThrows(IllegalArgumentException.class, () -> new QuantityLength(1.0, null));
     }
+
+    @Test
+    public void given3FeetAnd1Yard_whenCompared_shouldReturnTrue() {
+        QuantityLength feet = new QuantityLength(3.0, LengthUnit.FEET);
+        QuantityLength yard = new QuantityLength(1.0, LengthUnit.YARDS);
+        assertEquals(feet, yard);
+    }
+
+    @Test
+    public void given1FootAnd1Yard_whenCompared_shouldReturnFalse() {
+        QuantityLength foot = new QuantityLength(1.0, LengthUnit.FEET);
+        QuantityLength yard = new QuantityLength(1.0, LengthUnit.YARDS);
+        assertNotEquals(foot, yard);
+    }
+
+    @Test
+    public void given1InchAnd1Yard_whenCompared_shouldReturnFalse() {
+        QuantityLength inch = new QuantityLength(1.0, LengthUnit.INCHES);
+        QuantityLength yard = new QuantityLength(1.0, LengthUnit.YARDS);
+        assertNotEquals(inch, yard);
+    }
+
+    @Test
+    public void given36InchesAnd1Yard_whenCompared_shouldReturnTrue() {
+        QuantityLength inches = new QuantityLength(36.0, LengthUnit.INCHES);
+        QuantityLength yard = new QuantityLength(1.0, LengthUnit.YARDS);
+        assertEquals(inches, yard);
+    }
+
+    @Test
+    public void given1YardAnd3Feet_whenCompared_shouldReturnTrue() {
+        QuantityLength yard = new QuantityLength(1.0, LengthUnit.YARDS);
+        QuantityLength feet = new QuantityLength(3.0, LengthUnit.FEET);
+        assertEquals(yard, feet);
+    }
+
+    @Test
+    public void given1YardAnd36Inches_whenCompared_shouldReturnTrue() {
+        QuantityLength yard = new QuantityLength(1.0, LengthUnit.YARDS);
+        QuantityLength inches = new QuantityLength(36.0, LengthUnit.INCHES);
+        assertEquals(yard, inches);
+    }
+
+    @Test
+    public void given2InchesAnd5Centimeters_whenCompared_shouldReturnTrue() {
+        QuantityLength inches = new QuantityLength(2.0, LengthUnit.INCHES);
+        QuantityLength cm = new QuantityLength(5.08, LengthUnit.CENTIMETERS);
+        assertEquals(inches, cm);
+    }
 }
