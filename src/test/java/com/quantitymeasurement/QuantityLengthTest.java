@@ -2,7 +2,7 @@ package com.quantitymeasurement;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import com.quantitymeasurement.QuantityLength.LengthUnit;
+import com.quantitymeasurement.LengthUnit;
 
 public class QuantityLengthTest {
 

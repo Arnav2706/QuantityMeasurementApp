@@ -4,23 +4,6 @@ import java.util.Objects;
 
 public class QuantityLength {
     
-    public enum LengthUnit {
-        FEET(12.0),
-        INCHES(1.0),
-        YARDS(36.0),
-        CENTIMETERS(0.393701);
-
-        private final double conversionFactor;
-
-        LengthUnit(double conversionFactor) {
-            this.conversionFactor = conversionFactor;
-        }
-
-        public double getConversionFactor() {
-            return conversionFactor;
-        }
-    }
-
     private final double value;
     private final LengthUnit unit;
 
@@ -50,8 +33,8 @@ public class QuantityLength {
         if (sourceUnit == null || targetUnit == null) {
             throw new IllegalArgumentException("Units cannot be null");
         }
-        double baseValue = value * sourceUnit.getConversionFactor();
-        return baseValue / targetUnit.getConversionFactor();
+        double baseValue = sourceUnit.convertToBaseUnit(value);
+        return targetUnit.convertFromBaseUnit(baseValue);
     }
 
     public QuantityLength add(QuantityLength other) {
@@ -65,11 +48,11 @@ public class QuantityLength {
         if (targetUnit == null) {
             throw new IllegalArgumentException("Target unit cannot be null");
         }
-        double thisBase = this.value * this.unit.getConversionFactor();
-        double otherBase = other.value * other.unit.getConversionFactor();
+        double thisBase = this.unit.convertToBaseUnit(this.value);
+        double otherBase = other.unit.convertToBaseUnit(other.value);
         double totalBase = thisBase + otherBase;
         
-        double finalValue = totalBase / targetUnit.getConversionFactor();
+        double finalValue = targetUnit.convertFromBaseUnit(totalBase);
         return new QuantityLength(finalValue, targetUnit);
     }
 
@@ -79,14 +62,14 @@ public class QuantityLength {
         if (o == null || getClass() != o.getClass()) return false;
         QuantityLength that = (QuantityLength) o;
         
-        double thisBaseValue = this.value * this.unit.getConversionFactor();
-        double thatBaseValue = that.value * that.unit.getConversionFactor();
+        double thisBaseValue = this.unit.convertToBaseUnit(this.value);
+        double thatBaseValue = that.unit.convertToBaseUnit(that.value);
         
         return Math.abs(thisBaseValue - thatBaseValue) <= 0.001;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(value * unit.getConversionFactor());
+        return Objects.hash(unit.convertToBaseUnit(value));
     }
 }
