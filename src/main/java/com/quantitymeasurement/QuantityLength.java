@@ -1,0 +1,60 @@
+package com.quantitymeasurement;
+
+import java.util.Objects;
+
+public class QuantityLength {
+    
+    public enum LengthUnit {
+        FEET(12.0),
+        INCHES(1.0);
+
+        private final double conversionFactor;
+
+        LengthUnit(double conversionFactor) {
+            this.conversionFactor = conversionFactor;
+        }
+
+        public double getConversionFactor() {
+            return conversionFactor;
+        }
+    }
+
+    private final double value;
+    private final LengthUnit unit;
+
+    public QuantityLength(double value, LengthUnit unit) {
+        if (!Double.isFinite(value)) {
+            throw new IllegalArgumentException("Value must be a numeric, finite number");
+        }
+        if (unit == null) {
+            throw new IllegalArgumentException("Unit cannot be null");
+        }
+        this.value = value;
+        this.unit = unit;
+    }
+
+    public double getValue() {
+        return value;
+    }
+
+    public LengthUnit getUnit() {
+        return unit;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        QuantityLength that = (QuantityLength) o;
+        
+        double thisBaseValue = this.value * this.unit.getConversionFactor();
+        double thatBaseValue = that.value * that.unit.getConversionFactor();
+        
+        return Double.compare(thisBaseValue, thatBaseValue) == 0;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(value * unit.getConversionFactor());
+    }
+}

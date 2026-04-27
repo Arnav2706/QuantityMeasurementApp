@@ -1,0 +1,65 @@
+package com.quantitymeasurement;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+import com.quantitymeasurement.QuantityLength.LengthUnit;
+
+public class QuantityLengthTest {
+
+    @Test
+    public void given0FeetAnd0Feet_whenCompared_shouldReturnTrue() {
+        QuantityLength feet1 = new QuantityLength(0.0, LengthUnit.FEET);
+        QuantityLength feet2 = new QuantityLength(0.0, LengthUnit.FEET);
+        assertEquals(feet1, feet2);
+    }
+
+    @Test
+    public void given0InchesAnd0Inches_whenCompared_shouldReturnTrue() {
+        QuantityLength inch1 = new QuantityLength(0.0, LengthUnit.INCHES);
+        QuantityLength inch2 = new QuantityLength(0.0, LengthUnit.INCHES);
+        assertEquals(inch1, inch2);
+    }
+
+    @Test
+    public void given1FootAnd12Inches_whenCompared_shouldReturnTrue() {
+        QuantityLength foot = new QuantityLength(1.0, LengthUnit.FEET);
+        QuantityLength inches = new QuantityLength(12.0, LengthUnit.INCHES);
+        assertEquals(foot, inches);
+    }
+
+    @Test
+    public void given12InchesAnd1Foot_whenCompared_shouldReturnTrue() {
+        QuantityLength inches = new QuantityLength(12.0, LengthUnit.INCHES);
+        QuantityLength foot = new QuantityLength(1.0, LengthUnit.FEET);
+        assertEquals(inches, foot);
+    }
+
+    @Test
+    public void given1FootAnd1Inch_whenCompared_shouldReturnFalse() {
+        QuantityLength foot = new QuantityLength(1.0, LengthUnit.FEET);
+        QuantityLength inch = new QuantityLength(1.0, LengthUnit.INCHES);
+        assertNotEquals(foot, inch);
+    }
+
+    @Test
+    public void givenNull_whenCompared_shouldReturnFalse() {
+        QuantityLength foot = new QuantityLength(1.0, LengthUnit.FEET);
+        assertNotEquals(foot, null);
+    }
+
+    @Test
+    public void givenDifferentClassType_whenCompared_shouldReturnFalse() {
+        QuantityLength foot = new QuantityLength(1.0, LengthUnit.FEET);
+        assertNotEquals(foot, new Object());
+    }
+
+    @Test
+    public void givenValidAndInvalidNumber_whenConstructed_shouldHandleGracefully() {
+        assertThrows(IllegalArgumentException.class, () -> new QuantityLength(Double.NaN, LengthUnit.FEET));
+    }
+
+    @Test
+    public void givenNullUnit_whenConstructed_shouldHandleGracefully() {
+        assertThrows(IllegalArgumentException.class, () -> new QuantityLength(1.0, null));
+    }
+}
